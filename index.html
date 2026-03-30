@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ExamAster — Online Exam System</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    
+    <div id="screen-landing" class="screen active">
+      <div class="landing-bg">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+        <div class="grid-overlay"></div>
+      </div>
+      <div class="landing-content">
+        <div class="brand">
+          <div class="brand-icon">⬡</div>
+          <h1 class="brand-name">ExamAster</h1>
+          <p class="brand-tagline">The professional examination platform</p>
+        </div>
+        <div class="role-cards">
+          <div class="role-card" onclick="showStudentLogin()">
+            <div class="role-icon">🎓</div>
+            <h2>Student</h2>
+            <p>Take exams, view results & track your performance</p>
+            <div class="role-arrow">→</div>
+          </div>
+          <div class="role-card" onclick="showAdminLogin()">
+            <div class="role-icon">👨‍🏫</div>
+            <h2>Admin</h2>
+            <p>Create exams, manage questions & review results</p>
+            <div class="role-arrow">→</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="screen-student-login" class="screen">
+      <div class="landing-bg">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="grid-overlay"></div>
+      </div>
+      <div class="auth-container">
+        <button class="back-btn" onclick="showScreen('screen-landing')">
+          ← Back
+        </button>
+        <div class="auth-box">
+          <div class="auth-header">
+            <div class="auth-icon">🎓</div>
+            <h2>Student Login</h2>
+            <p>Enter your credentials to access your exams</p>
+          </div>
+          <div class="form-group">
+            <label>Student ID</label>
+            <input
+              type="text"
+              id="student-id"
+              placeholder="e.g. STU001"
+              autocomplete="off"
+            />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input
+              type="password"
+              id="student-password"
+              placeholder="Enter password"
+            />
+          </div>
+          <div id="student-login-error" class="error-msg hidden"></div>
+          <button class="btn-primary" onclick="studentLogin()">Login</button>
+          <p class="auth-hint">
+            Demo: ID = <strong>STU001</strong> | Password =
+            <strong>test123</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+
+  
+    <div id="screen-admin-login" class="screen">
+      <div class="landing-bg">
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+        <div class="grid-overlay"></div>
+      </div>
+      <div class="auth-container">
+        <button class="back-btn" onclick="showScreen('screen-landing')">
+          ← Back
+        </button>
+        <div class="auth-box">
+          <div class="auth-header">
+            <div class="auth-icon">👨‍🏫</div>
+            <h2>Admin Login</h2>
+            <p>Access the exam management dashboard</p>
+          </div>
+          <div class="form-group">
+            <label>Admin Username</label>
+            <input
+              type="text"
+              id="admin-username"
+              placeholder="Enter username"
+            />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input
+              type="password"
+              id="admin-password"
+              placeholder="Enter password"
+            />
+          </div>
+          <div id="admin-login-error" class="error-msg hidden"></div>
+          <button class="btn-primary" onclick="adminLogin()">Login</button>
+          <p class="auth-hint">
+            Demo: Username = <strong>admin</strong> | Password =
+            <strong>admin123</strong>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div id="screen-student-dashboard" class="screen">
+      <div class="app-layout">
+        <aside class="sidebar">
+          <div class="sidebar-brand">
+            <span class="brand-icon-sm">⬡</span> ExamAster
+          </div>
+          <nav class="sidebar-nav">
+            <a class="nav-item active" onclick="studentNavTo('available')"
+              >📋 Available Exams</a
+            >
+            <a class="nav-item" onclick="studentNavTo('results')"
+              >📊 My Results</a
+            >
+          </nav>
+          <div class="sidebar-footer">
+            <div class="user-info">
+              <div class="user-avatar" id="student-avatar">S</div>
+              <div>
+                <div class="user-name" id="student-display-name">Student</div>
+                <div class="user-role">Student</div>
+              </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+          </div>
+        </aside>
+        <main class="main-content">
+          <!-- Available Exams -->
+          <div id="student-panel-available" class="student-panel active">
+            <div class="page-header">
+              <h2>Available Exams</h2>
+              <p>
+                Enter an Exam Code to join, or select from available exams below
+              </p>
+            </div>
+            <div class="exam-code-box">
+              <input
+                type="text"
+                id="exam-code-input"
+                placeholder="Enter Exam Code (e.g. MATH101)"
+              />
+              <button class="btn-primary" onclick="joinExamByCode()">
+                Join Exam
+              </button>
+            </div>
+            <div id="exam-code-error" class="error-msg hidden"></div>
+            <h3 class="section-title">All Active Exams</h3>
+            <div id="student-exam-list" class="exam-grid"></div>
+          </div>
+
+          <div id="student-panel-results" class="student-panel">
+            <div class="page-header">
+              <h2>My Results</h2>
+              <p>Track your performance across all completed exams</p>
+            </div>
+            <div id="student-results-list" class="results-list"></div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div id="screen-exam-instructions" class="screen">
+      <div class="landing-bg">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="grid-overlay"></div>
+      </div>
+      <div class="instructions-container">
+        <button
+          class="back-btn"
+          onclick="showScreen('screen-student-dashboard')"
+        >
+          ← Back to Dashboard
+        </button>
+        <div class="instructions-box">
+          <div class="exam-badge">EXAM</div>
+          <h2 id="instr-exam-title">Exam Title</h2>
+          <div class="exam-meta-row">
+            <span class="meta-chip"
+              >⏱ <span id="instr-duration">30</span> minutes</span
+            >
+            <span class="meta-chip"
+              >❓ <span id="instr-q-count">10</span> questions</span
+            >
+            <span class="meta-chip"
+              >🔑 Code: <span id="instr-exam-code">---</span></span
+            >
+          </div>
+          <div class="instructions-list">
+            <h3>📌 Instructions</h3>
+            <ul>
+              <li>Read each question carefully before answering.</li>
+              <li>Each question has only one correct answer.</li>
+              <li>
+                The exam will <strong>auto-submit</strong> when time runs out.
+              </li>
+              <li>
+                Switching tabs or refreshing will
+                <strong>auto-submit</strong> your exam.
+              </li>
+              <li>Copy-paste is disabled during the exam.</li>
+              <li>You cannot retake an exam once submitted.</li>
+              <li>The exam will run in fullscreen mode.</li>
+            </ul>
+          </div>
+          <button class="btn-primary btn-large" onclick="startExam()">
+            Start Exam →
+          </button>
+        </div>
+      </div>
+    </div>
+
+ 
+    <div id="screen-exam" class="screen">
+      <div class="exam-header">
+        <div class="exam-title-bar">
+          <span class="brand-icon-sm">⬡</span>
+          <span id="exam-title-display">Exam</span>
+        </div>
+        <div class="exam-timer-wrap">
+          <div class="timer-icon">⏱</div>
+          <div id="exam-timer" class="exam-timer">00:00</div>
+        </div>
+        <button class="btn-danger" onclick="confirmSubmitExam()">
+          Submit Exam
+        </button>
+      </div>
+
+      <div class="exam-body">
+        <!-- Question Navigator -->
+        <aside class="q-navigator">
+          <h4>Questions</h4>
+          <div id="q-nav-grid" class="q-nav-grid"></div>
+          <div class="q-legend">
+            <span class="legend-dot answered"></span> Answered
+            <span class="legend-dot unanswered"></span> Not Answered
+            <span class="legend-dot current"></span> Current
+          </div>
+        </aside>
+
+        <div class="q-panel">
+          <div class="q-progress-bar">
+            <div id="q-progress-fill" class="q-progress-fill"></div>
+          </div>
+          <div class="q-counter">
+            Question <span id="q-current-num">1</span> of
+            <span id="q-total-num">10</span>
+          </div>
+          <div class="q-card">
+            <div class="q-text" id="q-text">Question text here</div>
+            <div class="q-options" id="q-options"></div>
+          </div>
+          <div class="q-actions">
+            <button
+              class="btn-secondary"
+              id="btn-prev"
+              onclick="prevQuestion()"
+            >
+              ← Previous
+            </button>
+            <button
+              class="btn-secondary"
+              id="btn-next"
+              onclick="nextQuestion()"
+            >
+              Next →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="screen-result" class="screen">
+      <div class="landing-bg">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+        <div class="grid-overlay"></div>
+      </div>
+      <div class="result-container">
+        <div class="result-box">
+          <div class="result-emoji" id="result-emoji">🎉</div>
+          <h2 id="result-title">Exam Complete!</h2>
+          <div class="score-ring-wrap">
+            <svg class="score-ring" viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="50" />
+              <circle
+                class="ring-fill"
+                id="score-ring-fill"
+                cx="60"
+                cy="60"
+                r="50"
+              />
+            </svg>
+            <div class="score-center">
+              <div class="score-pct" id="result-score-pct">0%</div>
+              <div class="score-label">Score</div>
+            </div>
+          </div>
+          <div class="result-stats">
+            <div class="stat-box">
+              <div class="stat-val" id="res-correct">0</div>
+              <div class="stat-lbl">Correct</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="res-wrong">0</div>
+              <div class="stat-lbl">Wrong</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-val" id="res-skipped">0</div>
+              <div class="stat-lbl">Skipped</div>
+            </div>
+          </div>
+          <div class="result-msg" id="result-msg">Great performance!</div>
+          <button class="btn-primary" onclick="goToDashboard()">
+            Back to Dashboard
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="screen-admin-dashboard" class="screen">
+      <div class="app-layout">
+        <aside class="sidebar admin-sidebar">
+          <div class="sidebar-brand">
+            <span class="brand-icon-sm">⬡</span> ExamAster
+          </div>
+          <nav class="sidebar-nav">
+            <a class="nav-item active" onclick="adminNavTo('exams')"
+              >📋 Manage Exams</a
+            >
+            <a class="nav-item" onclick="adminNavTo('results')"
+              >📊 Results Dashboard</a
+            >
+            <a class="nav-item" onclick="adminNavTo('students')"
+              >👥 Student Attempts</a
+            >
+          </nav>
+          <div class="sidebar-footer">
+            <div class="user-info">
+              <div class="user-avatar admin-av">A</div>
+              <div>
+                <div class="user-name">Administrator</div>
+                <div class="user-role">Admin</div>
+              </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+          </div>
+        </aside>
+        <main class="main-content">
+          <!-- Manage Exams -->
+          <div id="admin-panel-exams" class="admin-panel active">
+            <div class="page-header">
+              <h2>Manage Exams</h2>
+              <button class="btn-primary" onclick="openCreateExamModal()">
+                + Create Exam
+              </button>
+            </div>
+            <div id="admin-exam-list" class="admin-exam-list"></div>
+          </div>
+
+          <!-- Results Dashboard -->
+          <div id="admin-panel-results" class="admin-panel">
+            <div class="page-header">
+              <h2>Results Dashboard</h2>
+            </div>
+            <div class="admin-stats-row" id="admin-stats-row"></div>
+            <div id="admin-results-table-wrap"></div>
+          </div>
+
+          <!-- Student Attempts -->
+          <div id="admin-panel-students" class="admin-panel">
+            <div class="page-header">
+              <h2>Student Attempts</h2>
+            </div>
+            <div id="admin-attempts-list"></div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div id="modal-exam" class="modal-overlay hidden">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 id="modal-exam-title">Create New Exam</h3>
+          <button class="modal-close" onclick="closeModal('modal-exam')">
+            ✕
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Exam Title</label>
+            <input
+              type="text"
+              id="exam-title-input"
+              placeholder="e.g. Mathematics — Chapter 5"
+            />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Exam Code (unique)</label>
+              <input
+                type="text"
+                id="exam-code-field"
+                placeholder="e.g. MATH101"
+              />
+            </div>
+            <div class="form-group">
+              <label>Duration (minutes)</label>
+              <input
+                type="number"
+                id="exam-duration-input"
+                placeholder="30"
+                min="1"
+              />
+            </div>
+          </div>
+          <div class="form-check">
+            <input type="checkbox" id="exam-shuffle" />
+            <label for="exam-shuffle">Randomize questions & options</label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-secondary" onclick="closeModal('modal-exam')">
+            Cancel
+          </button>
+          <button class="btn-primary" onclick="saveExam()">Save Exam</button>
+        </div>
+        <div id="modal-exam-error" class="error-msg hidden"></div>
+      </div>
+    </div>
+
+    <div id="modal-questions" class="modal-overlay hidden">
+      <div class="modal-box modal-wide">
+        <div class="modal-header">
+          <h3>Questions — <span id="modal-q-exam-title"></span></h3>
+          <button class="modal-close" onclick="closeModal('modal-questions')">
+            ✕
+          </button>
+        </div>
+        <div class="modal-body">
+          <div id="questions-list" class="questions-list"></div>
+          <div class="add-q-form" id="add-q-form">
+            <h4 id="add-q-heading">Add Question</h4>
+            <div class="form-group">
+              <label>Question Text</label>
+              <textarea
+                id="q-text-input"
+                rows="3"
+                placeholder="Enter question..."
+              ></textarea>
+            </div>
+            <div class="options-grid">
+              <div class="form-group">
+                <label>Option A</label
+                ><input type="text" id="opt-a" placeholder="Option A" />
+              </div>
+              <div class="form-group">
+                <label>Option B</label
+                ><input type="text" id="opt-b" placeholder="Option B" />
+              </div>
+              <div class="form-group">
+                <label>Option C</label
+                ><input type="text" id="opt-c" placeholder="Option C" />
+              </div>
+              <div class="form-group">
+                <label>Option D</label
+                ><input type="text" id="opt-d" placeholder="Option D" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Correct Answer</label>
+              <select id="correct-ans">
+                <option value="0">Option A</option>
+                <option value="1">Option B</option>
+                <option value="2">Option C</option>
+                <option value="3">Option D</option>
+              </select>
+            </div>
+            <div id="q-form-error" class="error-msg hidden"></div>
+            <div class="form-row-btns">
+              <button
+                class="btn-secondary"
+                id="btn-cancel-edit"
+                onclick="cancelEditQuestion()"
+                style="display: none"
+              >
+                Cancel Edit
+              </button>
+              <button
+                class="btn-primary"
+                onclick="saveQuestion()"
+                id="btn-save-q"
+              >
+                Add Question
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-confirm-submit" class="modal-overlay hidden">
+      <div class="modal-box modal-small">
+        <div class="modal-header">
+          <h3>Submit Exam?</h3>
+        </div>
+        <div class="modal-body">
+          <p id="confirm-submit-msg">
+            Are you sure you want to submit your exam?
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button
+            class="btn-secondary"
+            onclick="closeModal('modal-confirm-submit')"
+          >
+            Cancel
+          </button>
+          <button class="btn-danger" onclick="submitExam()">Submit Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-exam-results" class="modal-overlay hidden">
+      <div class="modal-box modal-wide">
+        <div class="modal-header">
+          <h3>Results — <span id="modal-res-exam-title"></span></h3>
+          <button
+            class="modal-close"
+            onclick="closeModal('modal-exam-results')"
+          >
+            ✕
+          </button>
+        </div>
+        <div class="modal-body">
+          <div id="modal-res-content"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

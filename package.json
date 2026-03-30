@@ -1,0 +1,12 @@
+{
+  "name": "examforge-database-starter",
+  "version": "1.0.0",
+  "description": "ExamForge with a simple JSON file database",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
