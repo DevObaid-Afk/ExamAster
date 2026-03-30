@@ -12,7 +12,6 @@
     />
   </head>
   <body>
-    
     <div id="screen-landing" class="screen active">
       <div class="landing-bg">
         <div class="orb orb1"></div>
@@ -86,7 +85,6 @@
       </div>
     </div>
 
-  
     <div id="screen-admin-login" class="screen">
       <div class="landing-bg">
         <div class="orb orb2"></div>
@@ -240,7 +238,6 @@
       </div>
     </div>
 
- 
     <div id="screen-exam" class="screen">
       <div class="exam-header">
         <div class="exam-title-bar">
@@ -470,6 +467,7 @@
         </div>
         <div class="modal-body">
           <div id="questions-list" class="questions-list"></div>
+          <!--           
           <div class="add-q-form" id="add-q-form">
             <h4 id="add-q-heading">Add Question</h4>
             <div class="form-group">
@@ -508,6 +506,89 @@
               </select>
             </div>
             <div id="q-form-error" class="error-msg hidden"></div>
+            <div class="form-row-btns">
+              <button
+                class="btn-secondary"
+                id="btn-cancel-edit"
+                onclick="cancelEditQuestion()"
+                style="display: none"
+              >
+                Cancel Edit
+              </button>
+              <button
+                class="btn-primary"
+                onclick="saveQuestion()"
+                id="btn-save-q"
+              >
+                Add Question
+              </button>
+            </div>
+          </div> -->
+
+          <div class="add-q-form" id="add-q-form">
+            <h4 id="add-q-heading">Add Question</h4>
+
+            <div class="form-group">
+              <label>Question Type</label>
+              <select id="question-type" onchange="handleQuestionTypeChange()">
+                <option value="mcq">MCQ</option>
+                <option value="descriptive">Descriptive</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Question Text</label>
+              <textarea
+                id="q-text-input"
+                rows="3"
+                placeholder="Enter question..."
+              ></textarea>
+            </div>
+
+            <div id="mcq-fields">
+              <div class="options-grid">
+                <div class="form-group">
+                  <label>Option A</label>
+                  <input type="text" id="opt-a" placeholder="Option A" />
+                </div>
+                <div class="form-group">
+                  <label>Option B</label>
+                  <input type="text" id="opt-b" placeholder="Option B" />
+                </div>
+                <div class="form-group">
+                  <label>Option C</label>
+                  <input type="text" id="opt-c" placeholder="Option C" />
+                </div>
+                <div class="form-group">
+                  <label>Option D</label>
+                  <input type="text" id="opt-d" placeholder="Option D" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Correct Answer</label>
+                <select id="correct-ans">
+                  <option value="0">Option A</option>
+                  <option value="1">Option B</option>
+                  <option value="2">Option C</option>
+                  <option value="3">Option D</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="descriptive-fields" style="display: none">
+              <div class="form-group">
+                <label>Expected Answer / Marking Guide</label>
+                <textarea
+                  id="descriptive-guideline"
+                  rows="5"
+                  placeholder="Write the expected answer or marking guideline for the checker/admin..."
+                ></textarea>
+              </div>
+            </div>
+
+            <div id="q-form-error" class="error-msg hidden"></div>
+
             <div class="form-row-btns">
               <button
                 class="btn-secondary"
@@ -568,7 +649,7 @@
         </div>
       </div>
     </div>
-
-    <script src="app.js"></script>
+    <script src="index.js"></script>
+    <!-- <script src="app.js"></script> -->
   </body>
 </html>
